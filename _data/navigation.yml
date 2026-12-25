@@ -10,6 +10,8 @@ main:
   #   url: /collection-archive/
   - title: "profile"
     url: /profile
+  - title: "PreEmulat"
+    url: /preemulat/
   # - title: "Home"
   #   url: https://kokoko12305.github.io/
 
