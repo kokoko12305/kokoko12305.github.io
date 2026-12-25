@@ -40,27 +40,35 @@ header p{color:var(--soft);font-size:15px}
 </div>
 
 <style>
-.fig{background:var(--panel);padding-block:18px 20px}
-.key{display:flex;flex-wrap:wrap;gap:4px 18px;font-size:14px;color:var(--soft);margin-top:14px}
-.key i,.m{display:inline-block;width:15px;height:15px;border:2px solid var(--soft);border-radius:50%;background:var(--bg)}
-.key i{vertical-align:-2px;margin-right:6px}.sq{border-radius:0!important}.hit{background:var(--red)!important;border-color:var(--red)!important}
-.tl{display:grid;grid-template-columns:62px minmax(0,1fr) 104px;margin-top:4px}
-.tl>div{height:46px;display:flex;align-items:center;font-size:15px}
-.tl .top{height:34px;font-size:14px;color:var(--soft)}
-.tr{position:relative;border-bottom:1px solid var(--line)}.tl .top.tr{border:0}
-.w{position:absolute;top:0;bottom:-1px;background:var(--band);min-width:10px}
-.z{position:absolute;top:0;bottom:-1px;width:2px;margin-left:-1px;background:var(--ink)}
-.m{position:absolute;margin-left:-8px}
-.lab{position:absolute;transform:translateX(-50%);white-space:nowrap;font-weight:700;color:var(--red)}
-.zl{position:absolute;transform:translateX(-50%);white-space:nowrap;color:var(--ink);font-weight:700}
-.v{justify-content:flex-end;text-align:right;font-weight:700;border-bottom:1px solid var(--line)}
-.v.on{color:var(--red)}
-@media(max-width:560px){.tl{grid-template-columns:44px minmax(0,1fr) 84px}.tl>div{font-size:14px}}
+.fig{--f:light-dark(#111,#1c1c1c);--dim:#9b9b9b;--hot:#e4002b;--h:92px;--r:66px;background:var(--f);color:#fff;padding-block:24px 26px;overflow:hidden}
+.tl{display:grid;grid-template-columns:56px minmax(0,1fr) 124px;grid-template-rows:var(--h) repeat(4,var(--r)) 50px}
+.who,.val{display:flex;align-items:center;border-top:1px solid #3d3d3d}.who{font-weight:700;font-size:19px;grid-column:1}.val{grid-column:3;justify-content:flex-end;gap:10px;font-size:14px;color:var(--dim)}
+.top{grid-row:1;align-self:end;padding-bottom:10px;font-size:14px;color:var(--dim)}
+.val b{display:grid;place-items:center;min-width:46px;height:46px;padding:0 12px;border-radius:23px;border:2px solid #666;color:var(--dim);font:800 23px/1 Archivo,"Noto Sans KR",sans-serif;white-space:nowrap;transition:background .35s,color .35s}
+.val.on b{background:#fff;border-color:#fff;color:#111}.val.on{color:#fff}.val.date b{font-size:16px}
+.tr{grid-column:2;grid-row:1/-1;position:relative;touch-action:pan-y}
+.tr>*{position:absolute}
+.ln{left:0;right:0;height:1px;background:#3d3d3d;top:calc(var(--h) + var(--i)*var(--r))}
+.w{top:var(--h);height:calc(4*var(--r));background:var(--hot);min-width:14px;transition:left .45s,width .45s}
+.grip{position:absolute;top:0;bottom:0;width:44px;cursor:ew-resize;touch-action:none}.grip::after{content:"";position:absolute;top:50%;left:19px;width:6px;height:40px;margin-top:-20px;border-radius:3px;background:#fff}
+#g0{left:-22px}#g1{right:-22px}
+.cap{top:0;height:var(--h);display:grid;align-content:end;justify-items:center;padding-bottom:10px;transform:translateX(-50%);white-space:nowrap;font-size:15px;transition:left .45s}
+.cap b{font:800 clamp(30px,4.4vw,46px)/1.05 Archivo,"Noto Sans KR",sans-serif}
+.z{top:calc(var(--h) - 8px);bottom:36px;width:4px;margin-left:-2px;background:#fff;transition:left .45s}
+.zl{bottom:0;transform:translateX(-50%);background:#fff;color:#111;font-weight:700;padding:5px 14px;white-space:nowrap;transition:left .45s}
+.link{height:3px;background:#fff;right:0;top:calc(var(--h) + (var(--i) + .5)*var(--r) - 1px);transition:left .45s,opacity .3s}
+.m,.key i{display:grid;place-items:center;width:32px;height:32px;border-radius:16px;border:2px solid #8a8a8a;background:var(--f);color:#111;font:800 17px/1 Archivo,sans-serif}
+.m{top:calc(var(--h) + (var(--i) + .5)*var(--r));transform:translate(-50%,-50%) scale(.72);transition:left .45s,transform .35s cubic-bezier(.3,1.8,.5,1),background .3s}
+.m.ip,.key .ip{width:58px}
+.m.hit,.key .hit{background:#fff;border-color:#fff}.m.hit{transform:translate(-50%,-50%)}
+.still .tr *{transition:none}
+.key{display:flex;flex-wrap:wrap;align-items:center;gap:8px 22px;font-size:14px;color:#cfcfcf;margin-top:18px}
+.key span{display:flex;align-items:center;gap:8px}.key i{font-style:normal;zoom:.72}
+@media(max-width:600px){.fig{--h:84px;--r:66px}.tl{grid-template-columns:28px minmax(0,1fr) 92px}.val{gap:6px;font-size:13px}.val b{min-width:40px;height:40px;padding:0 9px;font-size:20px}.val.date b{font-size:14px}.val.date{flex-direction:column;justify-content:center;align-items:flex-end;gap:2px}.val.date b{height:32px}.m{width:26px;height:26px;font-size:15px}.m.ip{width:42px}.cap{font-size:14px}}
 </style>
 <section class="fig" aria-label="기간 그림"><div class="wrap">
-  <h2>누가 어떤 값을 받나</h2>
   <div class="tl" id="tl"></div>
-  <p class="key"><span><i></i>외래</span><span><i class="sq"></i>입원</span><span><i class="hit"></i>기간과 진료 형태에 맞아 세는 명세서</span><span>환자는 설명용 예시이며, 표시는 모두 해당 코드가 있는 명세서입니다</span></p>
+  <p class="key"><span><i></i>외래</span><span><i class="ip"></i>입원</span><span><i class="hit">1</i>세는 명세서</span><span>흰 손잡이를 끌면 기간이 바뀝니다. 환자 A~D는 가짜 예시입니다.</span></p>
 </div></section>
 
 <style>
@@ -334,23 +342,55 @@ function say(s) {
   $('say').innerHTML = `기준일 <b>${w}</b>, <b>${esc(s.desc)}</b> ${k} 코드가 있는 ${v}명세서를 찾습니다. ${end}`;
 }
 
-function draw(s) {
-  const S = Math.max(30, Math.abs(s.from ?? 0), Math.abs(s.to ?? 0), (s.from === null && s.to === null) || (s.from === null && s.to <= 0) || (s.to === null && s.from >= 0) ? 730 : 0);
+/* 그림의 틀은 한 번만 만들고 값이 바뀌면 위치만 옮긴다 */
+$('tl').innerHTML = `<div class="top" style="grid-column:3;text-align:right">변수 값</div>${PT.map((_, i) => `<div class="who" style="grid-row:${i + 2}">${'ABCD'[i]}</div><div class="val" id="v${i}" style="grid-row:${i + 2}"></div>`).join('')}<div class="tr" id="tr">${PT.map((_, i) => `<span class="ln" style="--i:${i}"></span>`).join('')}<span class="w" id="w"><span class="grip" id="g0"></span><span class="grip" id="g1"></span></span><span class="cap" id="cap"></span>${PT.map((_, i) => `<span class="link" id="l${i}" style="--i:${i}"></span>`).join('')}<span class="z" id="z"></span><span class="zl" id="zl">기준일</span>${PT.map((pt, i) => pt.map(([, ip], j) => `<span class="m${ip ? ' ip' : ''}" id="m${i}${j}" style="--i:${i}" role="img"></span>`).join('')).join('')}</div>`;
+let ax = null, drag = null;
+function axis(s) {
+  const k = s.from + '/' + s.to;
+  if (ax && (drag || ax.k === k)) return ax;
+  const S = Math.max(30, Math.abs(s.from ?? 0), Math.abs(s.to ?? 0), (s.from === null && (s.to === null || s.to <= 0)) || (s.to === null && s.from >= 0) ? 730 : 0);
   const pre = s.from === null || s.from < 0, post = s.to === null || s.to > 0;
-  const lo = (pre || !post ? -1.5 : -.5) * S, hi = (post || !pre ? 1.5 : .5) * S, x = d => (d - lo) / (hi - lo) * 100;
-  const a = Math.max(0, x(s.from ?? lo)), b = Math.min(100, x(s.to ?? hi));
-  const w = `<span class="w" style="left:${a}%;width:${b - a}%${b === a ? ';margin-left:-5px' : ''}"></span>`, z = `<span class="z" style="left:${x(0)}%"></span>`;
-  const mid = Math.min(80, Math.max(20, (a + b) / 2)), near = Math.abs(mid - x(0)) < 26;
-  const rows = PT.map((pt, i) => {
-    const cl = pt.map(([r, ip]) => ({d: Math.round(r * S), ip})).filter(c => c.d >= lo && c.d <= hi);
-    for (const c of cl) c.hit = (s.from === null || c.d >= s.from) && (s.to === null || c.d <= s.to) && (s.visit === 'all' || (s.visit === 'inpatient') === !!c.ip);
-    const h = cl.filter(c => c.hit), ip = h.filter(c => c.ip).length;
-    const ok = h.length && ((s.mi === null && s.mc === null) || (s.mi !== null && ip >= s.mi) || (s.mc !== null && h.length >= s.mc));
-    const val = {yn: ok ? 1 : 0, cnt: ok ? h.length : 0, first_dt: ok ? day(h[0].d) : '결측', last_dt: ok ? day(h.at(-1)?.d) : '결측'}[s.sum];
-    return `<div>환자 ${'ABCD'[i]}</div><div class="tr">${w}${z}${cl.map(c => `<span class="m${c.ip ? ' sq' : ''}${c.hit ? ' hit' : ''}" style="left:${x(c.d)}%" role="img" aria-label="${day(c.d)} ${c.ip ? '입원' : '외래'}${c.hit ? ', 셈' : ''}" title="${day(c.d)} ${c.ip ? '입원' : '외래'}"></span>`).join('')}</div><div class="v${ok ? ' on' : ''}">${val}</div>`;
-  }).join('');
-  $('tl').innerHTML = `<div class="top"></div><div class="top tr"><span class="lab" style="left:${mid}%">${s.from === null && s.to === null ? '전체 기간' : period(s.from, s.to)}</span></div><div class="top" style="justify-content:flex-end">변수 값</div>${rows}<div class="top"></div><div class="top tr"><span class="zl" style="left:${x(0)}%">기준일</span></div><div class="top"></div>`;
+  return ax = {k, S, lo: (pre || !post ? -1.5 : -.5) * S, hi: (post || !pre ? 1.5 : .5) * S};
 }
+function draw(s) {
+  const {S, lo, hi} = axis(s), x = d => (d - lo) / (hi - lo) * 100, clip = v => Math.min(100, Math.max(0, v));
+  if (drag) ax.k = s.from + '/' + s.to;
+  const a = clip(x(s.from ?? lo)), b = clip(x(s.to ?? hi)), mid = Math.min(78, Math.max(22, (a + b) / 2)), W = $('tr').clientWidth;
+  const thin = (b - a) / 100 * W < 14;
+  $('w').style.cssText = `left:${thin ? `calc(${a}% - 7px)` : a + '%'};width:${b - a}%`;
+  $('g0').hidden = $('g1').hidden = (b - a) / 100 * W < 60;
+  $('cap').style.left = mid + '%';
+  $('cap').innerHTML = s.from === null || s.to === null ? `<b>전체 기간</b>${s.from === null && s.to === null ? '기준일 앞뒤 모두' : s.from === null ? day(s.to) + '까지' : day(s.from) + '부터'}` : `<b>${(s.to - s.from + 1).toLocaleString()}일</b>${period(s.from, s.to)}`;
+  $('z').style.left = $('zl').style.left = x(0) + '%';
+  PT.forEach((pt, i) => {
+    const h = [];
+    pt.forEach(([r, ip], j) => {
+      const d = Math.round(r * S), e = $(`m${i}${j}`), hit = (s.from === null || d >= s.from) && (s.to === null || d <= s.to) && d >= lo && d <= hi && (s.visit === 'all' || (s.visit === 'inpatient') === !!ip);
+      if (hit) h.push({d, ip});
+      e.style.left = x(d) + '%'; e.style.display = d < lo || d > hi ? 'none' : ''; e.classList.toggle('hit', hit); e.textContent = hit ? h.length : '';
+      e.title = `${day(d)} ${ip ? '입원' : '외래'}`; e.setAttribute('aria-label', e.title + (hit ? ', 셈' : ''));
+    });
+    const ip = h.filter(c => c.ip).length, ok = h.length > 0 && ((s.mi === null && s.mc === null) || (s.mi !== null && ip >= s.mi) || (s.mc !== null && h.length >= s.mc));
+    const date = s.sum.endsWith('_dt'), val = {yn: ok ? 1 : 0, cnt: ok ? h.length : 0, first_dt: ok ? day(h[0].d) : '결측', last_dt: ok ? day(h.at(-1).d) : '결측'}[s.sum];
+    $('v' + i).className = 'val' + (ok ? ' on' : '') + (date ? ' date' : '');
+    $('v' + i).innerHTML = `<span>${ip && s.mi !== null ? `입원 ${ip}건` : `${h.length}건`}</span><b>${val}</b>`;
+    const from = h.length ? (s.sum === 'first_dt' ? h[0].d : h.at(-1).d) : hi;
+    $('l' + i).style.left = x(from) + '%'; $('l' + i).style.opacity = ok ? 1 : 0;
+  });
+}
+for (const [id, k] of [['g0', 'from'], ['g1', 'to']]) {
+  const g = $(id);
+  g.onpointerdown = e => { drag = k; g.setPointerCapture(e.pointerId); $('tl').classList.add('still'); e.preventDefault(); };
+  g.onpointermove = e => {
+    if (drag !== k) return;
+    const r = $('tr').getBoundingClientRect(), p = Math.min(1, Math.max(0, (e.clientX - r.left) / r.width)), s = now.s;
+    let d = Math.round(ax.lo + p * (ax.hi - ax.lo));
+    d = k === 'from' ? Math.min(d, s.to ?? Infinity) : Math.max(d, s.from ?? -Infinity);
+    put({[k]: (k === 'from' ? p < .01 : p > .99) ? '' : String(d)});
+  };
+  g.onpointerup = g.onpointercancel = () => { drag = null; $('tl').classList.remove('still'); };
+}
+addEventListener('resize', () => now.s && draw(now.s));
 
 function show() {
   const o = now.out; if (!o) return;
